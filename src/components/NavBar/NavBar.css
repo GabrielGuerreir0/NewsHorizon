@@ -1,0 +1,144 @@
+/* Estilo geral da Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a1a; /* Cor de fundo escura */
+  padding: 0 40px;
+  height: 65px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* Alinhamento dos itens da esquerda (logo + links) */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Espaço entre o logo e os links */
+}
+
+/* Estilo do Logo/Marca */
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* Estilo da lista de links */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 25px; /* Espaço entre os links */
+}
+
+.navbar-links a {
+  color: #c0c0c0; /* Cor cinza claro para os links */
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+/* Estilo quando o mouse passa por cima do link */
+.navbar-links a:hover {
+  color: white;
+}
+
+/* Estilo do link ativo (da página atual) */
+.navbar-links a.active {
+  color: white;
+  font-weight: bold;
+}
+
+/* Alinhamento dos itens da direita (busca + login) */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Espaço entre a busca e o login */
+}
+
+/* Container da barra de busca */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  background-color: white;
+  border: none;
+  border-radius: 4px;
+  width: 250px;
+  height: 36px;
+  padding: 0 15px;
+  font-size: 0.9rem;
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-button {
+  position: absolute;
+  right: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estilo do link de Login */
+.navbar-login {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Espaço entre o texto "Login" e o ícone */
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar-login:hover {
+  color: #c0c0c0;
+}
+.user-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Espaço entre o nome de usuário e o botão de sair */
+}
+
+/* Estilo para o perfil do usuário (ícone + nome) */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espaço entre o ícone e o nome */
+  color: white;
+  font-weight: 500;
+}
+
+/* Estilo para o botão de logout */
+.logout-button {
+  background: none; /* Remove o fundo */
+  border: none; /* Remove a borda */
+  cursor: pointer; /* Muda o cursor para uma mãozinha */
+  color: #c0c0c0; /* Cor cinza claro, igual aos links inativos */
+  padding: 5px; /* Adiciona uma pequena área de clique */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%; /* Deixa a área de clique circular */
+  transition: background-color 0.3s, color 0.3s; /* Transição suave */
+}
+
+/* Efeito ao passar o mouse por cima do botão de logout */
+.logout-button:hover {
+  color: white;
+  background-color: #d32f2f; /* Fundo vermelho para indicar "sair" */
+}

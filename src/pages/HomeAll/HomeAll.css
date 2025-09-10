@@ -1,0 +1,82 @@
+.home-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background-color: #f8f9fa;
+}
+
+/* Estilos da seção em destaque */
+.featured-section {
+  margin-bottom: 3rem;
+}
+
+.featured-article {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.featured-image {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: cover;
+}
+
+.featured-content {
+  padding: 2rem;
+}
+
+.featured-category {
+  color: #dc3545;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.featured-title {
+  font-size: 2.5rem;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.featured-snippet {
+  font-size: 1.1rem;
+  color: #495057;
+  line-height: 1.6;
+}
+
+/* Estilos do grid de notícias */
+.section-title {
+  font-size: 2rem;
+  border-bottom: 3px solid #007bff;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.articles-grid {
+  display: grid;
+  /* Cria colunas responsivas:
+     - Tenta criar colunas de 350px.
+     - Se não couber, elas encolhem até 1fr (ocupando o espaço disponível).
+     - Em telas menores, o `auto-fill` faz com que os itens quebrem a linha.
+  */
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* Media query para telas menores */
+@media (max-width: 768px) {
+  .featured-title {
+    font-size: 1.8rem;
+  }
+  .featured-snippet {
+    font-size: 1rem;
+  }
+  .articles-grid {
+    grid-template-columns: 1fr; /* Uma coluna só em telas pequenas */
+  }
+}
