@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import "./NavBar.css";
+import { useState } from "react";
 
 // --- ÍCONES SVG ---
 
@@ -74,6 +75,7 @@ const LogoutIcon = () => (
 
 function NavBar({ user }) {
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
 
   const isVisitor = !user;
   const isJournalist = user?.role === "JOURNALIST";
@@ -85,6 +87,14 @@ function NavBar({ user }) {
     navigate("/");
   };
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      navigate(`/search?q=${searchTerm}`);
+      setSearchTerm("");
+    }
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-left">
@@ -94,19 +104,19 @@ function NavBar({ user }) {
         <ul className="navbar-links">
           {/* Links para todos */}
           <li>
-            <NavLink to="/esportes">Esportes</NavLink>
+            <NavLink to="/search?category=esportes">Esportes</NavLink>
           </li>
           <li>
-            <NavLink to="/economia">Economia</NavLink>
+            <NavLink to="/search?category=economia">Economia</NavLink>
           </li>
           <li>
-            <NavLink to="/inovacao">Inovação</NavLink>
+            <NavLink to="/search?category=inovacao">Inovação</NavLink>
           </li>
           <li>
-            <NavLink to="/industria">Indústria</NavLink>
+            <NavLink to="/search?category=industria">Indústria</NavLink>
           </li>
           <li>
-            <NavLink to="/cultura">Cultura</NavLink>
+            <NavLink to="/search?category=cultura">Cultura</NavLink>
           </li>
 
           {/* Links para Jornalistas E Editores */}
@@ -129,12 +139,18 @@ function NavBar({ user }) {
         {/* Se for visitante */}
         {isVisitor && (
           <>
-            <div className="search-container">
-              <input type="text" placeholder="" className="search-input" />
-              <button className="search-button">
+            <form className="search-container" onSubmit={handleSearch}>
+              <input
+                type="text"
+                placeholder="Buscar artigos"
+                className="search-input"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <button type="submit" className="search-button">
                 <SearchIcon />
               </button>
-            </div>
+            </form>
             <Link to="/login" className="navbar-login">
               Login
               <LoginIcon />

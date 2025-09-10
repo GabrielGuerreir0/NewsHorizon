@@ -4,6 +4,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import NavBar from "./components/NavBar/NavBar";
 import HomeAll from "./pages/HomeAll/HomeAll";
 import LoginPage from "./pages/Login/Login";
+import SearchResultsPage from "./pages/SearchResultsPage/SearchResultsPage";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -41,6 +42,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomeAll />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/search" element={<SearchResultsPage />} />
         </Routes>
       </main>
     </>
