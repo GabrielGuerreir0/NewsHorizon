@@ -1,8 +1,11 @@
 .home-container {
-  max-width: 1200px;
   margin: 2rem auto;
-  padding: 0 1rem;
+
   background-color: #f8f9fa;
+}
+
+.home-container h1 {
+  margin: 0 auto;
 }
 
 /* Estilos da seção em destaque */

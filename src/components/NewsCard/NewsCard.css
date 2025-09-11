@@ -1,0 +1,29 @@
+.NewsCard {
+  margin: 3rem 1rem;
+  width: 28rem;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  flex-direction: column;
+  font-style: italic;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.NewsCard p {
+  margin: 0;
+  font-weight: 500;
+  color: #959595;
+}
+
+.NewsCard span {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.NewsCard:hover {
+  transition: 0.5s;
+}
