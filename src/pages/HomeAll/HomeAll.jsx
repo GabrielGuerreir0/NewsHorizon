@@ -13,7 +13,7 @@ function HomeAll() {
     const fetchArticles = async () => {
       try {
         const response = await axios.post(
-          "http>//localhost:3000/api/articles",
+          "http://localhost:3000/api/articles",
           {}
         );
         setArticles(response.data.data);
@@ -48,24 +48,25 @@ function HomeAll() {
 
   return (
     <div className="home-container">
-      <h1>Últimas notícias</h1>
-
-      {articles.map((article) => (
-        <NewsCard
-          key={article.id}
-          img={article.coverImageUrl}
-          titulo={article.title}
-          descricao={article.subtitle}
-          autor={article.author.name}
-        />
-      ))}
+      <h1>Esportes</h1>
+      <div className="esportes">
+        {articles.map((article) => (
+          <NewsCard
+            key={article.id}
+            img={article.coverImageUrl}
+            titulo={article.title}
+            descricao={article.subtitle}
+            autor={article.author.name}
+          />
+        ))}
+      </div>
 
       {/* <NewsCard
         img={Messi}
         titulo="Messi se emociona e chora no possível último jogo na Argentina pela
         seleção"
-        descricao="Oito vezes melhor do mundo e campeão da última Copa do
-                Mundo pela Argentina, Lionel Messi caminha para o fim de sua carreira e
+        descricao="Oito vezes melhor do mundo e campeão da última Copa do
+                Mundo pela Argentina, Lionel Messi caminha para o fim de sua carreira e
                 faz, nesta quinta-feira (9), o jogo que pode ser o seu último em solo
                 argentino pela seleção albiceleste."
         autor="Cleber Silva"
