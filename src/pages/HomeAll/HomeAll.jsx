@@ -1,8 +1,9 @@
 import "./HomeAll.css";
 import NewsCard from "../../components/NewsCard/NewsCard";
-import Messi from "../../assets/Messi 1.png";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import NewsDashboard from "../../components/NewsDashboard/NewsDashboard";
+import SectionTitle from "../../components/SectionTitle/SectionTitle";
 
 function HomeAll() {
   const [articles, setArticles] = useState([]);
@@ -48,9 +49,10 @@ function HomeAll() {
 
   return (
     <div className="home-container">
-      <h1>Esportes</h1>
-      <div className="esportes">
-        {articles.map((article) => (
+      <NewsDashboard articles={articles} />
+      <SectionTitle title="Esportes" link="" />
+      <section className="esportes">
+        {articles.slice(0, 3).map((article) => (
           <NewsCard
             key={article.id}
             img={article.coverImageUrl}
@@ -59,18 +61,20 @@ function HomeAll() {
             autor={article.author.name}
           />
         ))}
-      </div>
+      </section>
 
-      {/* <NewsCard
-        img={Messi}
-        titulo="Messi se emociona e chora no possível último jogo na Argentina pela
-        seleção"
-        descricao="Oito vezes melhor do mundo e campeão da última Copa do
-                Mundo pela Argentina, Lionel Messi caminha para o fim de sua carreira e
-                faz, nesta quinta-feira (9), o jogo que pode ser o seu último em solo
-                argentino pela seleção albiceleste."
-        autor="Cleber Silva"
-      /> */}
+      <SectionTitle title="Economia" link="" />
+      <section className="economia">
+        {articles.slice(3, 6).map((article) => (
+          <NewsCard
+            key={article.id}
+            img={article.coverImageUrl}
+            titulo={article.title}
+            descricao={article.subtitle}
+            autor={article.author.name}
+          />
+        ))}
+      </section>
     </div>
   );
 }

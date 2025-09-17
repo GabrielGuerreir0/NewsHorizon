@@ -1,0 +1,11 @@
+.secao-titulo h2 {
+  margin-left: 3rem;
+  font-size: 2rem;
+}
+
+.secao-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 2rem;
+}

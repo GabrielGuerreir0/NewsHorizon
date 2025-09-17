@@ -3,11 +3,7 @@
   background-color: #f8f9fa;
 }
 
-.home-container h1 {
-  margin: 0 auto;
-}
-
-.esportes {
+section {
   display: flex;
   flex-direction: row;
 }

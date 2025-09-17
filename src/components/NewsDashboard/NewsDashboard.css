@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+/* Container Principal do Dashboard */
+.news-dashboard-container {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto;
+
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- COLUNA DA ESQUERDA --- */
+
+/* Wrapper que segura a imagem e o texto */
+.featured-article-wrapper {
+  flex: 2;
+  position: relative; /* Essencial para a sobreposição */
+  display: flex;
+  align-items: center; /* Alinha os itens verticalmente */
+}
+
+/* Imagem de Destaque (formato 5/4) */
+.featured-article-image {
+  width: 100%; /* A imagem não ocupa 100% para dar espaço ao texto */
+  margin-left: auto; /* Empurra a imagem para a direita */
+  aspect-ratio: 4 / 4; /* Proporção 4:5 (largura/altura) */
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Caixa de Texto que sobrepõe a imagem */
+.featured-article-content {
+  position: absolute; /* Permite a sobreposição */
+  left: -150px; /* Alinha à esquerda do wrapper */
+  z-index: 10; /* Garante que o texto fique por cima */
+
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 50%; /* Largura da caixa de texto */
+  height: 50%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* (O restante do estilo do texto continua o mesmo) */
+.featured-article-content h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a1a1a;
+  margin: 0 0 15px 0;
+}
+
+.featured-article-content p {
+  font-size: 1.5rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.featured-article-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.featured-article-footer .date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+}
+
+.featured-article-footer .controls button {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  margin-left: 8px;
+  color: #888;
+}
+
+/* --- COLUNA DA DIREITA --- */
+.articles-list {
+  width: 400px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================================
+   === ESTILOS PARA TELAS MENORES DE 1400PX ===
+   ============================================== */
+@media (max-width: 1400px) {
+  /* 1. Altera o layout principal para uma única coluna */
+  .news-dashboard-container {
+    flex-direction: column;
+    gap: 40px; /* Aumenta o espaço vertical entre os blocos */
+  }
+
+  /* 2. Ajusta o wrapper do artigo em destaque */
+  .featured-article-wrapper {
+    /* Não precisa mais de flexbox aqui, mas não atrapalha */
+  }
+
+  /* 3. A MUDANÇA MAIS IMPORTANTE: A caixa de texto */
+  .featured-article-content {
+    position: relative; /* Remove a sobreposição absoluta */
+    left: 0; /* Reseta o posicionamento */
+    width: 90%; /* Ocupa 90% da largura do container */
+    height: auto; /* Altura se ajusta ao conteúdo */
+    margin: -80px auto 0 auto; /* Puxa a caixa para cima, sobrepondo a imagem */
+    z-index: 10;
+  }
+
+  /* 4. A imagem de destaque agora ocupa toda a largura */
+  .featured-article-image {
+    width: 100%;
+    margin-left: 0; /* Reseta a margem */
+    aspect-ratio: 16 / 9; /* Muda a proporção para paisagem em telas menores */
+  }
+
+  /* 5. A lista da direita também ocupa toda a largura */
+  .articles-list {
+    width: 100%;
+  }
+
+  /* 6. Reduz o tamanho das fontes para caber melhor na tela */
+  .featured-article-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .featured-article-content p {
+    font-size: 1rem;
+  }
+}
+
+/* ==============================================
+   === AJUSTES FINOS PARA CELULARES (EXEMPLO) ===
+   ============================================== */
+@media (max-width: 768px) {
+  .news-dashboard-container {
+    padding: 10px; /* Reduz o padding em telas bem pequenas */
+  }
+
+  .featured-article-content {
+    width: 100%;
+    margin-top: -60px; /* Reduz a sobreposição */
+    border-radius: 0;
+  }
+
+  .featured-article-image {
+    border-radius: 0;
+  }
+
+  .featured-article-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .featured-article-content p {
+    font-size: 0.9rem;
+  }
+}
