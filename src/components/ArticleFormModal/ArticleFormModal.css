@@ -1,0 +1,62 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  padding-right: 2.5rem;
+}
+
+.modal-content form input,
+.modal-content form textarea,
+.modal-content form select {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  padding-right: 0;
+}
+.modal-content form textarea {
+  background-color: transparent;
+  color: black;
+  border: 1px solid #1f1f1f;
+  border-radius: 8px;
+  resize: none;
+  scrollbar-width: none;
+}
+.modal-content form select {
+  width: 25.625rem;
+  background-color: transparent;
+  color: black;
+  border: 1px solid #1f1f1f;
+  border-radius: 8px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: end;
+}
+.cancel {
+  background-color: red;
+}
+.ok {
+  background-color: green;
+}
+.error {
+  color: red;
+  margin-bottom: 1rem;
+}

@@ -1,10 +1,18 @@
+// NewsCard.jsx
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import Vetor from "../../assets/Vector.png";
 import "./NewsCard.css";
 
-import Vetor from "../../assets/Vector.png";
+const NewsCard = ({ id, img, titulo, descricao, autor }) => {
+  const navigate = useNavigate();
 
-const NewsCard = ({ img, titulo, descricao, autor }) => {
+  const handleDoubleClick = () => {
+    navigate(`/noticia/${id}`);
+  };
+
   return (
-    <div className="NewsCard">
+    <div className="NewsCard" onDoubleClick={handleDoubleClick}>
       <div className="img-container">
         <img className="NewsCard-img" src={img} alt="imagem da noticia" />
       </div>

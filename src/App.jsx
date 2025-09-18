@@ -5,6 +5,14 @@ import NavBar from "./components/NavBar/NavBar";
 import HomeAll from "./pages/HomeAll/HomeAll";
 import LoginPage from "./pages/Login/Login";
 import SearchResultsPage from "./pages/SearchResultsPage/SearchResultsPage";
+import EsportesPage from "./pages/EsportesPage/EsportesPage";
+import EconomiaPage from "./pages/EconomiaPage/EconomiaPage";
+import InovacaoPage from "./pages/InovacaoPage/InovacaoPage";
+import IndustriaPage from "./pages/IndustriaPage/IndustriaPage";
+import CulturaPage from "./pages/CulturaPage/CulturaPage";
+import MyPublishPage from "./pages/MyPublishPage/MyPublishPage";
+import NoticiaPage from "./pages/NoticiaPage/NoticiaPage";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -25,7 +33,7 @@ function App() {
     // ✅ CORREÇÃO: Adicione 'location' ao array de dependências
   }, [location]);
 
-  const showNavbar = location.pathname !== "/login";
+  const showElements = location.pathname !== "/login";
 
   // Lembre-se de ajustar 'user.type' para 'user.role' se sua API usa 'role'
   const userRole = user ? user.role?.toLowerCase() : "visitor";
@@ -34,18 +42,26 @@ function App() {
   // const getNavbar = () => <NavBar user={user} />;
 
   return (
-    <>
+    <div className="app-container">
       {/* A condição para mostrar/esconder a Navbar está perfeita */}
-      {showNavbar && <NavBar user={user} />}
+      {showElements && <NavBar user={user} />}
 
       <main>
         <Routes>
           <Route path="/" element={<HomeAll />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/search" element={<SearchResultsPage />} />
+          <Route path="/esportes" element={<EsportesPage />} />
+          <Route path="/economia" element={<EconomiaPage />} />
+          <Route path="/inovacao" element={<InovacaoPage />} />
+          <Route path="/industria" element={<IndustriaPage />} />
+          <Route path="/cultura" element={<CulturaPage />} />
+          <Route path="/my-publish" element={<MyPublishPage />} />
+          <Route path="/noticia/:id" element={<NoticiaPage />} />
         </Routes>
       </main>
-    </>
+      {showElements && <Footer />}
+    </div>
   );
 }
 

@@ -12,6 +12,19 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+main {
+  margin-top: 7rem;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+.navbar {
+  position: fixed; /* Fixa o elemento em relação à janela do navegador */
+  top: 0; /* Alinha na parte superior */
+  left: 0; /* Alinha na parte esquerda */
+  width: 97%; /* Faz a navbar ocupar toda a largura da tela */
+  z-index: 1000; /* Garante que ela fique na frente de outros elementos */
+}
 
 a {
   font-weight: 500;

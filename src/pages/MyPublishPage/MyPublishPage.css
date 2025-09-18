@@ -1,0 +1,54 @@
+.my-publish-page {
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.create-button {
+  background-color: black;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+
+.search-bar {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.search-bar input {
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+.search-button {
+  background-color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.articles-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 15px;
+}
+input {
+  background-color: transparent;
+  color: black;
+  border: 1px solid #1f1f1f;
+  border-radius: 8px;
+}

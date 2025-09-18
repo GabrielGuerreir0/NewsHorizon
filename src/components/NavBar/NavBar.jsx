@@ -4,7 +4,6 @@ import "./NavBar.css";
 import { useState } from "react";
 
 // --- ÍCONES SVG ---
-
 const SearchIcon = () => (
   <svg
     width="20"
@@ -71,8 +70,6 @@ const LogoutIcon = () => (
   </svg>
 );
 
-// --- COMPONENTE PRINCIPAL ---
-
 function NavBar({ user }) {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
@@ -90,7 +87,7 @@ function NavBar({ user }) {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      navigate(`/search?q=${searchTerm}`);
+      navigate("/", { state: { q: searchTerm } });
       setSearchTerm("");
     }
   };
@@ -102,42 +99,35 @@ function NavBar({ user }) {
           NEWS HORIZON
         </Link>
         <ul className="navbar-links">
-          {/* Links para todos */}
           <li>
-            <NavLink to="/search?category=esportes">Esportes</NavLink>
+            <NavLink to="/esportes">Esportes</NavLink>
           </li>
           <li>
-            <NavLink to="/search?category=economia">Economia</NavLink>
+            <NavLink to="/economia">Economia</NavLink>
           </li>
           <li>
-            <NavLink to="/search?category=inovacao">Inovação</NavLink>
+            <NavLink to="/inovacao">Inovação</NavLink>
           </li>
           <li>
-            <NavLink to="/search?category=industria">Indústria</NavLink>
+            <NavLink to="/industria">Indústria</NavLink>
           </li>
           <li>
-            <NavLink to="/search?category=cultura">Cultura</NavLink>
+            <NavLink to="/cultura">Cultura</NavLink>
           </li>
 
-          {/* Links para Jornalistas E Editores */}
+          {/* Minhas Publicações para Jornalistas e Editores */}
           {(isJournalist || isEditor) && (
             <li>
-              <NavLink to="/minhas-publicacoes">Minhas Publicações</NavLink>
-            </li>
-          )}
-
-          {/* Link APENAS para Editores */}
-          {isEditor && (
-            <li>
-              <NavLink to="/edicao-publicacoes">Edição de Publicações</NavLink>
+              <NavLink to="/my-publish">
+                {isEditor ? "Todas Publicações" : "Minhas Publicações"}
+              </NavLink>
             </li>
           )}
         </ul>
       </div>
 
       <div className="navbar-right">
-        {/* Se for visitante */}
-        {isVisitor && (
+        {isVisitor ? (
           <>
             <form className="search-container" onSubmit={handleSearch}>
               <input
@@ -152,14 +142,10 @@ function NavBar({ user }) {
               </button>
             </form>
             <Link to="/login" className="navbar-login">
-              Login
-              <LoginIcon />
+              Login <LoginIcon />
             </Link>
           </>
-        )}
-
-        {/* Se estiver logado */}
-        {!isVisitor && (
+        ) : (
           <div className="user-profile-actions">
             <div className="user-profile">
               <UserIcon />

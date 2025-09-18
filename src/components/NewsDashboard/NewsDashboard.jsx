@@ -1,15 +1,20 @@
+import React from "react";
 import "./NewsDashboard.css";
 import MiniCard from "../MiniCard/MiniCard";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useNavigate } from "react-router-dom";
 
 const NewsDashboard = ({ articles }) => {
+  const navigate = useNavigate();
+
   if (!articles || articles.length === 0) {
     return <div>Carregando notícias...</div>;
   }
 
   const featuredArticle = articles[0];
   const otherArticles = articles.slice(1, 5);
+
   const formattedDate = format(
     new Date(featuredArticle.publishedAt),
     "d MMM. yyyy",
@@ -18,11 +23,18 @@ const NewsDashboard = ({ articles }) => {
     }
   );
 
+  const handleFeaturedClick = () => {
+    navigate(`/noticia/${featuredArticle.id}`);
+  };
+
   return (
     <div className="news-dashboard-container">
       {/* Coluna da Esquerda: Destaque com sobreposição */}
-      <div className="featured-article-wrapper">
-        {/* A caixa de texto agora vem PRIMEIRO no HTML */}
+      <div
+        className="featured-article-wrapper"
+        onDoubleClick={handleFeaturedClick}
+        style={{ cursor: "pointer" }}
+      >
         <div className="featured-article-content">
           <h2>{featuredArticle.title}</h2>
           <p>{featuredArticle.subtitle}</p>
@@ -31,7 +43,6 @@ const NewsDashboard = ({ articles }) => {
           </div>
         </div>
 
-        {/* A imagem agora é um elemento <img> separado */}
         <img
           src={featuredArticle.coverImageUrl}
           alt={featuredArticle.title}
@@ -44,6 +55,7 @@ const NewsDashboard = ({ articles }) => {
         {otherArticles.map((article) => (
           <MiniCard
             key={article.id}
+            id={article.id} // enviar id para o MiniCard
             img={article.coverImageUrl}
             titulo={article.title}
             descricao={article.subtitle}

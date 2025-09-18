@@ -1,6 +1,6 @@
 .NewsCard {
-  margin: 3rem 1rem;
-  width: 24rem;
+  margin: 3rem 3rem;
+  width: 28rem;
   display: flex;
   align-items: left;
   justify-content: left;
@@ -13,8 +13,8 @@
 
 .img-container {
   aspect-ratio: 26 / 20;
-  overflow: hidden; /* Garante que nada 'vaze' para fora */
-  border-radius: 8px; /* Opcional: para bordas arredondadas */
+  overflow: hidden;
+  border-radius: 8px;
 }
 
 .NewsCard-content {

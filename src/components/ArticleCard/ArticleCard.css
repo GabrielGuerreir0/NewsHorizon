@@ -1,0 +1,41 @@
+.article-card {
+  display: flex;
+  align-items: center;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.article-image {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 15px;
+}
+
+.article-content {
+  flex-grow: 1;
+}
+
+.article-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.article-description {
+  font-size: 0.9em;
+  color: #555;
+  margin: 0;
+}
+
+.edit-button,
+.delete-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+}

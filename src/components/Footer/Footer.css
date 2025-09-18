@@ -1,0 +1,63 @@
+.footer-container {
+  background-color: #212121; /* Cor de fundo escura, semelhante à imagem */
+  color: #ffffff;
+  padding: 2rem 1.5rem; /* Espaçamento interno (vertical e horizontal) */
+  font-family: sans-serif;
+}
+
+.footer-content-wrapper {
+  max-width: 1280px; /* Largura máxima para alinhar com o conteúdo principal do site */
+  margin: 0 auto; /* Centraliza o conteúdo */
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between; /* Alinha o logo à esquerda e os ícones à direita */
+  align-items: center;
+  padding-bottom: 1.5rem; /* Espaçamento antes da linha divisória */
+}
+
+.footer-logo {
+  font-size: 1.5rem; /* Tamanho da fonte do logo */
+  font-weight: 700; /* Negrito */
+  letter-spacing: 0.1em; /* Espaçamento entre as letras */
+  text-transform: uppercase; /* Tudo em maiúsculas */
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.75rem; /* Espaço entre os ícones */
+}
+
+.social-icon-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px; /* Largura do círculo */
+  height: 36px; /* Altura do círculo */
+  border: 1.5px solid #ffffff; /* Borda branca */
+  border-radius: 50%; /* Faz o link ficar redondo */
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.social-icon-link:hover {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* Efeito sutil ao passar o mouse */
+  opacity: 0.9;
+}
+
+.social-icon-svg {
+  width: 18px; /* Tamanho do ícone SVG */
+  height: 18px;
+  fill: #ffffff; /* Cor do ícone */
+}
+
+.footer-divider {
+  border: none;
+  height: 1px;
+  background-color: #424242; /* Cor cinza escura para a linha */
+}
